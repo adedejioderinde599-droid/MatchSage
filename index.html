@@ -20,7 +20,6 @@
   button { background:var(--gold); color:#10261a; border:0; font-weight:700; }
   small { display:block; margin:24px 0; }
 </style>
-<title>MatchSage</title>
 </head>
 <body>
 <header>
@@ -36,7 +35,7 @@
   <p id="game"></p>
   <select id="pick" aria-label="Your pick"></select>
   <input id="name" placeholder="Your name" aria-label="Your name">
-  <p>First share MatchSage to three(3) group, before you can submit your predictions.</p>
+  <p>Share MatchSage to 3 groups before you submit your prediction.</p>
   <button onclick="share()">Share on WhatsApp</button>
   <p id="count" aria-live="polite">Shares tapped: 0 of 3</p>
   <button id="sendBtn" onclick="send()" disabled>Send my pick on WhatsApp</button>
@@ -52,7 +51,7 @@ const DATE = "Sample matches";
 const TIPS = [
   { match: "Arsenal vs Chelsea", tip: "Over 1.5 goals", odds: "1.25" },
   { match: "Barcelona vs Sevilla", tip: "Barcelona to win", odds: "1.50" },
-  { match: "Man City vs Man United", tip: "Both team to score", odds: "1.00" },
+  { match: "Man City vs Man United", tip: "Both teams to score", odds: "" },
 ];
 const GAME = { home: "Arsenal", away: "Chelsea", prize: "₦1,000 airtime" };
 // ===== STOP HERE =====
@@ -70,7 +69,7 @@ document.getElementById("game").textContent = GAME.home + " vs " + GAME.away + "
 
 let shares = 0;
 function share() {
-  const msg = "⚽ Guys, you sabi football? Join MatchSage!\n\n✅ Daily football tips, Sure Odds, Unlimited wins\n🏆 Predict the winner, free to enter\n🎁 Prize: " + GAME.prize + "\n\nClick, pick your team and play before kickoff (18+):\n" + location.href.split("#")[0];
+  const msg = "⚽ Guys, you sabi football? Join MatchSage!\n\n✅ Daily football tips, Sure odds, Unlimited wins\n🏆 Predict the winner, free to enter\n🎁 Prize: " + GAME.prize + "\n\nClick, pick your team and play before kickoff (18+):\nhttps://matchsage.sagetips.workers.dev/?v=3";
   window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
   shares++;
   document.getElementById("count").textContent = "Shares tapped: " + Math.min(shares, 3) + " of 3";
