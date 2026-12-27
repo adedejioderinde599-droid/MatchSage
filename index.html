@@ -31,32 +31,22 @@
   <p id="date"></p>
   <div id="tips"></div>
 
-  <h2>Who go win? Play free</h2>
-  <p id="game"></p>
-  <select id="pick" aria-label="Your pick"></select>
-  <input id="name" placeholder="Your name" aria-label="Your name">
-  <p>Share MatchSage to 3 groups before you submit your prediction.</p>
-  <button onclick="share()">Share on WhatsApp</button>
-  <p id="count" aria-live="polite">Shares tapped: 0 of 3</p>
-  <button id="sendBtn" onclick="send()" disabled>Send my pick on WhatsApp</button>
-  <p>Send before kickoff. One entry per person. If more than one person is correct, we draw one winner.</p>
-
- 
-<small>18+ only. Tips are opinions, not guarantees. You can lose money betting, so never stake what you can't afford to lose.</small>
-
+  <p><a href="play.html">Play the free prize game</a></p>
+  <p><a href="https://t.me/matchsagetips">Join our Telegram channel for updates</a></p>
+  <button onclick="share()">Share on Telegram</button>
   <p><a href="about.html">About and contact</a> | <a href="privacy.html">Privacy</a></p>
+
+  <small>18+ only. Tips are opinions, not guarantees. You can lose money betting, so never stake what you can't afford to lose.</small>
 </main>
 
 <script>
 // ===== CHANGE THIS PART EVERY DAY =====
-const WHATSAPP = "2347025425400";   // your number
 const DATE = "Sample matches";
 const TIPS = [
   { match: "Arsenal vs Chelsea", tip: "Over 1.5 goals", odds: "1.25" },
   { match: "Barcelona vs Sevilla", tip: "Barcelona to win", odds: "1.50" },
   { match: "Man City vs Man United", tip: "Both teams to score", odds: "" },
 ];
-const GAME = { home: "Arsenal", away: "Chelsea", prize: "₦1,000 airtime" };
 // ===== STOP HERE =====
 
 document.getElementById("date").textContent = DATE;
@@ -66,24 +56,8 @@ TIPS.forEach(t => {
   d.textContent = t.match + ": " + t.tip + (t.odds ? " (odds " + t.odds + ")" : "");
   document.getElementById("tips").appendChild(d);
 });
-document.getElementById("game").textContent = GAME.home + " vs " + GAME.away + ". Prize: " + GAME.prize;
-[GAME.home + " wins", "Draw", GAME.away + " wins"].forEach(o =>
-  document.getElementById("pick").add(new Option(o)));
-
-let shares = 0;
 function share() {
-  const msg = "⚽ Guys, you sabi football? Join MatchSage!\n\n✅ Daily football tips, Sure odds, Unlimited wins\n🏆 Predict the winner, free to enter\n🎁 Prize: " + GAME.prize + "\n\nClick, pick your team and play before kickoff (18+):\nhttps://matchsage.sagetips.workers.dev/?v=3";
-  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-  shares++;
-  document.getElementById("count").textContent = "Shares tapped: " + Math.min(shares, 3) + " of 3";
-  if (shares >= 3) document.getElementById("sendBtn").disabled = false;
-}
-
-function send() {
-  const name = document.getElementById("name").value.trim();
-  if (!name) { document.getElementById("name").focus(); return; }
-  const text = name + " picks: " + document.getElementById("pick").value + " (" + GAME.home + " vs " + GAME.away + ")";
-  location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+  window.open("https://t.me/share/url?url=" + encodeURIComponent("https://matchsage.sagetips.workers.dev/") + "&text=" + encodeURIComponent("⚽ Daily football tips and a free prize game on MatchSage (18+)"), "_blank");
 }
 </script>
 </body>
