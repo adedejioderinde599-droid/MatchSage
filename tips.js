@@ -3,7 +3,7 @@ const DATE = "DEC 27";
 const CODE = "QRTWDGE";
 const CODE_GAMES = [
   "Arsenal vs Chelsea: Over 1.5 goals (1.25)",
-  "Barcelona vs Sevilla: Barcelona to win (1.50)"
+  "Barcelona vs Sevilla: Barcelona to win (1.50)",
 ];
 
 // Finished tips: add newest at the top. won: true or false
