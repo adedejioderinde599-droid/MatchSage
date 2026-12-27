@@ -36,5 +36,26 @@ TIPS.forEach(t => add("list", [t.match, "Tip: " + t.tip + (t.odds ? " (odds " + 
 </script>
 <small>18+ only. Tips are opinions, not guarantees. You can lose money betting. <a href="about.html">About</a> | <a href="privacy.html">Privacy</a></small>
 </main>
+  <script>
+if (typeof CODE !== "undefined" && CODE) {
+  const box = document.createElement("div");
+  box.className = "card";
+  const add = (tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    box.appendChild(el);
+    return el;
+  };
+  add("strong", "SportyBet code: " + CODE);
+  CODE_GAMES.forEach(g => add("div", g));
+  const btn = add("button", "Copy code");
+  btn.onclick = () => navigator.clipboard.writeText(CODE).then(() => btn.textContent = "Copied ✅");
+  const link = add("a", "Open SportyBet (18+)");
+  link.className = "btn";
+  link.href = "https://www.sportybet.com/ng/";
+  link.target = "_blank";
+  document.getElementById("list").after(box);
+}
+</script>
 </body>
 </html>
