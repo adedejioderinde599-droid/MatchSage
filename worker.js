@@ -19,6 +19,11 @@ export default {
       return json({ current, winners });
     }
 
+    if (path === "/api/leaderboard") {
+      const top = await db.prepare("SELECT p.name, COUNT(*) AS points FROM picks p JOIN games g ON g.id = p.game WHERE p.pick = g.result GROUP BY p.user ORDER BY points DESC LIMIT 20").all();
+      return json(top.results.map(r => ({ name: r.name.split(" ")[0], points: r.points })));
+    }
+
     if (path === "/api/pick" && req.method === "POST") {
       if (!game || game.result || Date.now() >= Date.parse(game.kickoff)) return json({ error: "Entries are closed." }, 400);
       const name = String(body.name || "").trim().slice(0, 30);
