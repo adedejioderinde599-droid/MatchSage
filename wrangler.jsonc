@@ -4,6 +4,6 @@
   "compatibility_date": "2026-12-01",
   "assets": { "directory": ".", "binding": "ASSETS" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "matchsage", "database_id": "20a69e33-1343-452f-b122-732b94a9d895D" }
+    { "binding": "DB", "database_name": "matchsage", "database_id": "20a69e33-1343-452f-b122-732b94a9d895" }
   ]
 }
