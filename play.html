@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play and win | MatchSage</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width:560px; margin:0 auto; padding:16px; font-family:system-ui,sans-serif; line-height:1.6; }
+  input, select, button { box-sizing:border-box; width:100%; padding:12px; margin-top:8px; font:inherit; }
+  input[type=checkbox] { width:auto; }
+</style>
+</head>
+<body>
+<p><a href="index.html">Home</a> | <a href="play.html">Play</a> | <a href="privacy.html">Privacy</a> | <a href="https://t.me/matchsagetips">Telegram channel</a></p>
+<h1>Play and win</h1>
+<p id="game">Loading...</p>
+<div id="form" hidden>
+<input id="name" placeholder="First name" aria-label="First name">
+<input id="user" placeholder="Telegram username" aria-label="Telegram username">
+<select id="pick" aria-label="Your pick"></select>
+<label><input type="checkbox" id="adult"> I am 18 or older</label>
+<button id="go">Submit my pick</button>
+<p id="msg" aria-live="polite"></p>
+</div>
+<h2>Winners</h2>
+<ul id="winners"></ul>
+<script>
+const $ = id => document.getElementById(id);
+fetch("/api/game").then(r => r.json()).then(d => {
+  const g = d.current;
+  if (!g) $("game").textContent = "No open game now. Check back soon.";
+  else {
+    const open = Date.now() < Date.parse(g.kickoff);
+    $("game").textContent = g.home + " vs " + g.away + ". Prize: " + g.prize + ". " + (open ? "Closes " + new Date(g.kickoff).toLocaleString() : "Entries are closed.");
+    $("pick").add(new Option(g.home + " wins", "home"));
+    $("pick").add(new Option("Draw", "draw"));
+    $("pick").add(new Option(g.away + " wins", "away"));
+    $("form").hidden = !open;
+  }
+  d.winners.forEach(w => {
+    const li = document.createElement("li");
+    li.textContent = w.match + ": " + (w.winner || "no winner");
+    $("winners").appendChild(li);
+  });
+});
+$("go").onclick = async () => {
+  const r = await fetch("/api/pick", { method: "POST", body: JSON.stringify({ name: $("name").value, user: $("user").value, pick: $("pick").value, adult: $("adult").checked }) });
+  const d = await r.json();
+  $("msg").textContent = d.ok ? "Your pick is saved. Good luck!" : d.error;
+};
+</script>
+</body>
+</html>
