@@ -1,10 +1,11 @@
 // EDIT THIS FILE to change your tips and results
-const DATE = "December 29";
-const CODE = ""
+// EDIT THIS FILE to change your tips and results
+const DATE = "DECEMBER 29/2026";
+const CODE = "";
 const CODE_GAMES = [
-  "Middlesbrough FC vs Bolton Wanderers, Home to win, (1.42)",
-  "Everton vs Man City, Away to win, (1.63)",
-"Benfica ve Sporting, Handicap 1:0, (1.22)",
+  "Middlesbrough FC vs Bolton Wanderers: Home to win (1.42)",
+  "Everton vs Man City: Away to win (1.63)",
+  "Benfica vs Sporting: Handicap 1:0 (1.22)"
 ];
 
 const TIPS = [];
