@@ -1,6 +1,6 @@
 // EDIT THIS FILE to change your tips and results
 const DATE = "December 29";
-const CODE = "";
+const CODE = ""
 const CODE_GAMES = [
   "Middlesbrough FC vs Bolton Wanderers, Home to win, (1.42)"
   "Everton vs Man City, Away to win, (1.63)"
