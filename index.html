@@ -63,5 +63,22 @@ if (typeof CODE !== "undefined" && CODE) {
   document.getElementById("list").after(box);
 }
 </script>
+  <script>
+if (typeof RESULTS !== "undefined" && RESULTS.length) {
+  const box = document.createElement("div");
+  box.className = "card";
+  const line = (tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    box.appendChild(el);
+    return el;
+  };
+  line("strong", "Recent results (won " + RESULTS.filter(r => r.won).length + " of " + RESULTS.length + ")");
+  RESULTS.slice(0, 8).forEach(r =>
+    line("div", (r.won ? "✅ " : "❌ ") + r.match + " " + r.score + " (" + r.date + ")"));
+  line("a", "See all results").href = "results.html";
+  document.querySelector("main small").before(box);
+}
+</script>
 </body>
 </html>
