@@ -5,9 +5,9 @@ const CODE = "";
 const CODE_GAMES = [];
 
 const TIPS = [
-    "Middlesbrough FC vs Bolton Wanderers: Home to win (1.42)",
-  "Everton vs Man City: Away to win (1.63)",
-  "Benfica vs Sporting: Handicap 1:0 (1.22)",
+    {"Middlesbrough FC vs Bolton Wanderers: Home to win (1.42)"},
+    {"Everton vs Man City: Away to win (1.63)"},
+    {  "Benfica vs Sporting: Handicap 1:0 (1.22)}",
 ];
 
 // Finished tips: add newest at the top. won: true or false
