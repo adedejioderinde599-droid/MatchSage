@@ -1,7 +1,11 @@
 // EDIT THIS FILE to change your tips and results
-const DATE = "";
+const DATE = "December 29";
 const CODE = "";
-const CODE_GAMES = [];
+const CODE_GAMES = [
+  "Middlesbrough FC vs Bolton Wanderers, Home to win, (1.42)"
+  "Everton vs Man City, Away to win, (1.63)"
+"Benfica ve Sporting, Handicap 1:0, (1.22)"
+];
 
 const TIPS = [];
 
@@ -14,5 +18,5 @@ const RESULTS = [
   { date: "28 Dec", match: "FC Halifax Town vs Scunthorpe United", tip: "Under 4.5 goals (1.30)", score: "1-2", won: true },
   { date: "28 Dec", match: "Al Jandal vs Al Ula", tip: "Away to win (1.27)", score: "0-1", won: true },
   { date: "28 Dec", match: "Borneo Samarinda vs Madura United", tip: "Over 1.5 goals (1.22)", score: "2-0", won: true },
- // { date: "28 Dec", match: "Porto vs Nacional da Madeira", tip: "Home to win (1.11)", score: "-0", won: true },
+  { date: "28 Dec", match: "Porto vs Nacional da Madeira", tip: "Home to win (1.11)", score: "3-1", won: true },
 ];
