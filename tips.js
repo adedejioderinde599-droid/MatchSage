@@ -4,14 +4,13 @@ const DATE = "DECEMBER 29/2026, You can change or remove any game, no tips is gu
 const CODE = "";
 const CODE_GAMES = [];
 
-const TIPS = [
-  { match: "Middlesbrough FC vs Bolton Wanderers", tip: "Home to win", odds: "1.42", preview: "" },
-  { match: "Everton vs Man City", tip: "Away to win", odds: "1.63", preview: "" },
-  { match: "Benfica vs Sporting", tip: "Handicap 1:0", odds: "1.22", preview: "" }
-];
+const TIPS = [];
 
 // Finished tips: add newest at the top. won: true or false
 const RESULTS = [
+  { date: "29 Dec", match: "Benfica vs Sporting", tip: "Handicap 1:0", score: "3-1", won: true },
+  { date: "29 Dec", match: "Everton vs Man City", tip: "Away to win", score: "0-0", won: false },
+  { date: "29 Dec", match: "Middlesbrough FC vs Bolton Wanderers", tip: "Home to win", score: "3-2", won: true },
   { date: "28 Dec", match: "Al Ahly SC (Egypt) vs Al Ittihad Alexandria Club", tip: "Home 1UP (1.25)", score: "3-0", won: true },
   { date: "28 Dec", match: "Maritimo Madeira vs Braga", tip: "Over 1.5 goals (1.24)", score: "0-2", won: true },
   { date: "28 Dec", match: "AFC Fylde vs Gateshead FC", tip: "Home 2UP (1.30)", score: "2-1", won: true },
