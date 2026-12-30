@@ -1,6 +1,6 @@
 // EDIT THIS FILE to change your tips and results
 // EDIT THIS FILE to change your tips and results
-const DATE = "DECEMBER 29/2026, You can change or remove any game, no tips is guaranteed";
+const DATE = " You can change or remove any game, no tips is guaranteed";
 const CODE = "";
 const CODE_GAMES = [];
 
